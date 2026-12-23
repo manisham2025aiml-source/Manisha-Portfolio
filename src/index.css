@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-royal-purple: #7C3AED;
+  --color-electric-violet: #9333EA;
+  --color-hot-pink: #EC4899;
+  --color-coral: #FB7185;
+  --color-peach: #FDBA74;
+  --color-sunny-gold: #FBBF24;
+  --color-aqua-teal: #14B8A6;
+  --color-cyan: #22D3EE;
+  --color-midnight-purple: #2E1065;
+  --color-lilac-bg: #F5F0FF;
+  --color-cream-card: #FFFAF5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-lilac-bg);
+    color: var(--color-midnight-purple);
+    overflow-x: hidden;
+  }
+
+  body {
+    background: linear-gradient(155deg, #F5F0FF 0%, #FFFAF5 55%, #FDE8EE 100%);
+    color: var(--color-midnight-purple);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Poppins', 'Playfair Display', sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Light glassmorphism cream cards with subtle purple/pink glow */
+  .glass-card {
+    background: rgba(255, 250, 245, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(147, 51, 234, 0.25);
+    box-shadow:
+      0 14px 36px rgba(124, 58, 237, 0.14),
+      0 6px 18px rgba(236, 72, 153, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+
+  .btn-primary {
+    background: linear-gradient(110deg, #7C3AED 0%, #9333EA 45%, #EC4899 100%);
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(236, 72, 153, 0.38);
+  }
+
+  .btn-secondary {
+    background-color: var(--color-cream-card);
+    color: var(--color-midnight-purple);
+    border: 1.5px solid rgba(124, 58, 237, 0.45);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.1);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-lilac-bg);
+    border-color: var(--color-hot-pink);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.16);
+  }
+
+  .text-gradient-sunset {
+    background: linear-gradient(110deg, #7C3AED 0%, #EC4899 55%, #FB7185 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hud-grid {
+    background-size: 22px 22px;
+    background-image:
+      linear-gradient(to right, rgba(124, 58, 237, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(236, 72, 153, 0.1) 1px, transparent 1px);
+  }
+}
